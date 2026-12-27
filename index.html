@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: data:;" />
+    
+    <title>AETHER — The Living Planet Experience</title>
+    <meta name="description" content="A cinematic 3D living planet experience. Descend from orbit, discover ancient wonders, and explore mysterious alien worlds." />
+    <meta name="theme-color" content="#030712" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AETHER — The Living Planet Experience" />
+    <meta property="og:description" content="A cinematic 3D living planet experience. Descend from orbit, discover ancient wonders, and explore mysterious alien worlds." />
+    <meta property="og:image" content="preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Mobile web-app capabilities -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%230a0e1a' stroke='%23e2b764' stroke-width='4'/><circle cx='50' cy='50' r='20' fill='%23e2b764' opacity='0.8'/></svg>" />
+    <link rel="stylesheet" href="./src/ui/styles/tokens.css" />
+  </head>
+  <body>
+    <noscript>
+      <div class="no-script-screen">
+        <div class="fallback-card">
+          <h1>AETHER</h1>
+          <p>The Living Planet Experience requires JavaScript and WebGL to run the real-time 3D planetary engine and interactive audio.</p>
+          <p>Please enable JavaScript in your browser settings to enter the world.</p>
+        </div>
+      </div>
+    </noscript>
+
+    <div id="app" class="app-container">
+      <!-- 3D Canvas Canvas mounts here -->
+      <canvas id="webgl-canvas" class="webgl-canvas" aria-label="Aether 3D Planet Scene"></canvas>
+
+      <!-- WebGL Unsupported / Lost Context Fallback Screen -->
+      <div id="webgl-fallback" class="webgl-fallback-screen" style="display: none;" role="alert">
+        <div class="fallback-card">
+          <div class="fallback-icon">🪐</div>
+          <h2 id="fallback-title">Hardware Acceleration Required</h2>
+          <p id="fallback-desc">Your browser or hardware environment does not currently have WebGL acceleration enabled. Aether is a full 3D real-time simulation.</p>
+          <div class="fallback-actions">
+            <button id="fallback-retry-btn" class="aether-btn aether-btn-primary" type="button">Retry Engine</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- UI Mount Root -->
+      <div id="ui-root" class="ui-root"></div>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
